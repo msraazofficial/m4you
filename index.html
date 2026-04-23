@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manish ❤️ Asmi</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e8,#ff8fc2,#ffeaf3);
+overflow:hidden;
+}
+
+.card{
+background:white;
+width:90%;
+max-width:430px;
+padding:30px;
+border-radius:28px;
+box-shadow:0 15px 35px rgba(0,0,0,.18);
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:34px;
+color:#ff1493;
+margin-bottom:8px;
+}
+
+h2{
+font-size:24px;
+color:#ff4da6;
+margin-bottom:10px;
+}
+
+p{
+color:#666;
+margin-bottom:25px;
+}
+
+.btnbox{
+position:relative;
+height:150px;
+margin-top:10px;
+}
+
+button{
+padding:14px 28px;
+font-size:20px;
+border:none;
+border-radius:16px;
+cursor:pointer;
+font-weight:bold;
+transition:.25s;
+}
+
+.yes{
+background:#ff1493;
+color:#fff;
+box-shadow:0 10px 20px rgba(255,20,147,.35);
+}
+
+.yes:hover{
+transform:scale(1.08);
+}
+
+.no{
+background:#ffd1dc;
+color:#ff1493;
+position:absolute;
+left:220px;
+top:10px;
+}
+
+#msg{
+display:none;
+margin-top:22px;
+font-size:28px;
+font-weight:bold;
+color:#ff1493;
+animation:pop .6s ease;
+}
+
+.small{
+font-size:18px;
+margin-top:8px;
+color:#ff4da6;
+}
+
+@keyframes pop{
+0%{transform:scale(.2);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:fly 5s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fly{
+0%{transform:translateY(0) scale(.4);opacity:1;}
+100%{transform:translateY(-110vh) scale(1.6);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+<h1>Oye Motiiee👑</h1>
+<h2>Will you be my Valentine? 💖</h2>
+<p>From Manisssssh 😏</p>
+
+<div class="btnbox" id="box">
+<button class="yes" onclick="yesClick()">Yes 💘</button>
+<button class="no" id="noBtn"
+onmouseenter="moveNo()"
+onclick="moveNo()">No 🙈</button>
+</div>
+
+<div id="msg">
+Yayyyyy Asmi 💖
+<div class="small"> HAPPY  😍</div>
+</div>
+</div>
+
+<script>
+const box = document.getElementById('box');
+const noBtn = document.getElementById('noBtn');
+
+function moveNo(){
+let maxX = box.clientWidth - noBtn.offsetWidth - 10;
+let maxY = box.clientHeight - noBtn.offsetHeight - 10;
+
+let x = Math.random() * maxX;
+let y = Math.random() * maxY;
+
+noBtn.style.left = x + 'px';
+noBtn.style.top = y + 'px';
+}
+
+function yesClick(){
+document.getElementById('msg').style.display='block';
+
+for(let i=0;i<35;i++){
+setTimeout(createHeart,i*120);
+}
+
+setTimeout(()=>{
+alert("Awwww 💖 Asmi said YES to Manish 😍");
+},600);
+}
+
+function createHeart(){
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='💖';
+heart.style.left=Math.random()*100+'vw';
+heart.style.bottom='-20px';
+heart.style.fontSize=(20+Math.random()*30)+'px';
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(createHeart,700);
+</script>
+
+</body>
+</html>
